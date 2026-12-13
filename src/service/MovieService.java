@@ -127,4 +127,45 @@ public class MovieService {
 
         return actors;
     }
+
+    public List<Movie> sortMoviesByYear(boolean ascending) {
+        List<Movie> result = new ArrayList<>(getAllMovies());
+
+        if (ascending) {
+            result.sort(Comparator.comparingInt(Movie::getYear));
+        } else {
+            result.sort(Comparator.comparingInt(Movie::getYear).reversed());
+        }
+
+        return result;
+    }
+
+    public List<Movie> sortMoviesByName(boolean ascending) {
+        List<Movie> result = new ArrayList<>(getAllMovies());
+
+        if (ascending) {
+            result.sort(Comparator.comparing(Movie::getName, String.CASE_INSENSITIVE_ORDER));
+        } else {
+            result.sort(Comparator.comparing(Movie::getName, String.CASE_INSENSITIVE_ORDER).reversed());
+        }
+
+        return result;
+    }
+
+    public List<Movie> sortMoviesByDirector(boolean ascending) {
+        List<Movie> result = new ArrayList<>(getAllMovies());
+
+        Comparator<Movie> comparator = Comparator.comparing(
+                movie -> movie.getDirector().getFullName(),
+                String.CASE_INSENSITIVE_ORDER
+        );
+
+        if (!ascending) {
+            comparator = comparator.reversed();
+        }
+
+        result.sort(comparator);
+
+        return result;
+    }
 }
