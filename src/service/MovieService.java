@@ -1,10 +1,12 @@
 package service;
 
 import com.google.gson.Gson;
+import model.Movie;
 import model.MovieCollection;
 
 import java.io.IOException;
 import java.io.FileReader;
+import java.util.List;
 
 public class MovieService {
 
@@ -25,5 +27,26 @@ public class MovieService {
 
     public void setMovieCollection(MovieCollection movieCollection) {
         this.movieCollection = movieCollection;
+    }
+
+    public List<Movie> getAllMovies() {
+        return movieCollection.getMovies();
+    }
+
+    public Movie findMovieByName(String name) {
+        for(Movie movie : getAllMovies()) {
+            if(movie.getName().equalsIgnoreCase(name)) {
+                return movie;
+            }
+        }
+        return null;
+    }
+
+    public int getMovieCount() {
+        return getAllMovies().size();
+    }
+
+    public Movie getMovieByIndex(int index) {
+        return getAllMovies().get(index);
     }
 }
